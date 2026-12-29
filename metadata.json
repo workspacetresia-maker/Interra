@@ -1,0 +1,6 @@
+{
+  "name": "INTERA HPP Calculator",
+  "description": "Kalkulator Harga Pokok Produksi (HPP) untuk bisnis terarium dan akuarium, dilengkapi manajemen database bahan dan perhitungan presisi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,73 @@
+{
+  "entities": {
+    "MaterialItem": {
+      "title": "MaterialItem",
+      "description": "User-owned production material for terrarium and aquarium HPP calculations.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Material name in Bahasa Indonesia (1-100 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["TANK", "MEDIA", "TANAMAN", "DEKORASI", "PENDUKUNG"],
+          "description": "Material category."
+        },
+        "purchasePrice": {
+          "type": "number",
+          "description": "Purchase price in Indonesian Rupiah (> 0)."
+        },
+        "purchaseQuantity": {
+          "type": "number",
+          "description": "Purchased quantity per unit/package (> 0)."
+        },
+        "unitCode": {
+          "type": "string",
+          "enum": ["g", "kg", "ml", "l", "pcs", "pack", "m", "cm", "cm2", "m2", "custom"],
+          "description": "Unit identifier for valid conversion grouping."
+        },
+        "customUnitName": {
+          "type": "string",
+          "description": "Optional custom unit display name (max 30 chars) when unitCode is custom."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional supplier or usage notes (max 200 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "category",
+        "purchasePrice",
+        "purchaseQuantity",
+        "unitCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/materials/{materialId}": {
+      "schema": {
+        "$ref": "#/entities/MaterialItem"
+      },
+      "description": "Per-user material database for INTERA HPP Calculator."
+    }
+  }
+}

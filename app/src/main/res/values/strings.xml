@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">INTERA HPP Calculator</string>
+    <string name="dashboard_subtitle">Hitung biaya produksi dengan lebih mudah.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_materials">Bahan</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_settings">Akun</string>
+
+    <!-- Auth -->
+    <string name="auth_title">INTERA HPP Calculator</string>
+    <string name="auth_subtitle">Hitung biaya produksi dengan lebih mudah.</string>
+    <string name="auth_description">Kelola database bahan terarium dan akuarium Anda secara aman di cloud, serta simpan riwayat HPP dan ekspor laporan PDF kapan saja.</string>
+    <string name="auth_sign_in_google">Masuk dengan Google</string>
+    <string name="auth_loading">Memverifikasi akun...</string>
+    <string name="auth_sign_out">Keluar Akun</string>
+
+    <!-- Calculator Menus -->
+    <string name="menu_tank_title">Kalkulator Tank</string>
+    <string name="menu_tank_desc">Hitung biaya produksi tank akuarium atau terarium kaca kosong.</string>
+    <string name="menu_media_title">Kalkulator Media Tanam</string>
+    <string name="menu_media_desc">Hitung biaya media tanam berdasarkan komposisi bahan dan pemakaian aktual.</string>
+    <string name="menu_plant_title">Kalkulator Tanaman</string>
+    <string name="menu_plant_desc">Hitung biaya tanaman berdasarkan harga beli dan jumlah pemakaian.</string>
+    <string name="menu_terrarium_title">Kalkulator Terrarium Jadi</string>
+    <string name="menu_terrarium_desc">Hitung total HPP terarium jadi untuk Living &amp; Artificial Terrarium.</string>
+
+    <!-- Categories -->
+    <string name="category_living_terrarium">Living Terrarium</string>
+    <string name="category_artificial_terrarium">Artificial Terrarium</string>
+
+    <!-- Common Actions -->
+    <string name="action_save_history">Simpan ke Riwayat</string>
+    <string name="action_export_pdf">Ekspor &amp; Bagikan PDF</string>
+    <string name="action_add_material">Tambah Bahan</string>
+    <string name="action_edit">Ubah</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_back">Kembali</string>
+</resources>

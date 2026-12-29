@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimalist hexagonal geometric glass terrarium frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26 L77,39.5 L77,68.5 L54,82 L31,68.5 L31,39.5 Z"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Subtle glass facet line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,61 L77,61"
+        android:strokeWidth="2.4"
+        android:strokeColor="#B3FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Bold botanical leaf silhouette inside terrarium -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,67 C43,66 39,55 46,45 C50,39 58,36 66,38 C67,48 64,61 54,67 Z" />
+    <!-- Leaf vein cutout accent -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M48,66 L58,47"
+        android:strokeWidth="2.6"
+        android:strokeColor="#FF246A39"
+        android:strokeLineCap="round" />
+</vector>

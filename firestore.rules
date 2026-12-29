@@ -1,0 +1,114 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened security helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidMaterialCategory(cat) {
+      return cat in ['TANK', 'MEDIA', 'TANAMAN', 'DEKORASI', 'PENDUKUNG'];
+    }
+
+    function isValidUnitCode(code) {
+      return code in ['g', 'kg', 'ml', 'l', 'pcs', 'pack', 'm', 'cm', 'cm2', 'm2', 'custom'];
+    }
+
+    function isValidMaterialItem(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.name is string &&
+             data.name.size() >= 1 && data.name.size() <= 100 &&
+             data.category is string &&
+             isValidMaterialCategory(data.category) &&
+             data.purchasePrice is number &&
+             data.purchasePrice > 0 && data.purchasePrice <= 100000000000 &&
+             data.purchaseQuantity is number &&
+             data.purchaseQuantity > 0 && data.purchaseQuantity <= 1000000000 &&
+             data.unitCode is string &&
+             isValidUnitCode(data.unitCode) &&
+             (data.unitCode != 'custom' || (
+               'customUnitName' in data &&
+               data.customUnitName is string &&
+               data.customUnitName.size() >= 1 &&
+               data.customUnitName.size() <= 30
+             )) &&
+             (!('customUnitName' in data) || (
+               data.customUnitName is string &&
+               data.customUnitName.size() <= 30
+             )) &&
+             (!('notes' in data) || (
+               data.notes is string &&
+               data.notes.size() <= 200
+             )) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/materials/{materialId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(materialId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(materialId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'name', 'category',
+                         'purchasePrice', 'purchaseQuantity', 'unitCode',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'category',
+                         'purchasePrice', 'purchaseQuantity', 'unitCode',
+                         'customUnitName', 'notes',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMaterialItem(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(materialId) &&
+                       isValidMaterialItem(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().keys().hasOnly([
+                         'userId', 'name', 'category',
+                         'purchasePrice', 'purchaseQuantity', 'unitCode',
+                         'customUnitName', 'notes',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'name', 'category',
+                         'purchasePrice', 'purchaseQuantity', 'unitCode',
+                         'customUnitName', 'notes',
+                         'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(materialId);
+    }
+  }
+}
