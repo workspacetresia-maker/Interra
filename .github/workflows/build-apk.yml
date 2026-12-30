@@ -1,4 +1,5 @@
 
+
 name: Build INTERA HPP Calculator APK
 
 on:
@@ -21,13 +22,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.13'
+      - name: Check Gradle Wrapper
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --version
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug
+        run: ./gradlew :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
